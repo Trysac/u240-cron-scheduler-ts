@@ -2,6 +2,8 @@
 
 Deterministic cron scheduling for horizontally scaled services. Compute occurrences in IANA time zones with an explicit DST policy, claim each occurrence through a lock port, and control overlap and catch-up behaviour. No runtime dependencies; all time logic is driven by an injected clock.
 
+**The bundled `InMemoryLock` only covers one process.** To run once across several instances, implement the lock port on a store they share.
+
 ## Usage
 
 ```ts
